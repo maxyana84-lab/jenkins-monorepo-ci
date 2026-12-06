@@ -36,12 +36,26 @@ enter_service() {
 }
 
 # Install dependencies once per workspace (idempotent, safe to retry).
-ensure_node_deps() { [[ -d node_modules ]] || npm ci --no-audit --no-fund; }
+# A marker file is written only after a complete install, so an install that was
+# interrupted (fail-fast abort, network error) is redone instead of trusted.
+ensure_node_deps() {
+  local marker
+  marker="node_modules/.ci-deps-$(sha256sum package-lock.json | cut -c1-12)"
+  if [[ ! -f "$marker" ]]; then
+    rm -rf node_modules
+    npm ci --no-audit --no-fund
+    touch "$marker"
+  fi
+}
 
 ensure_python_venv() {
-  if [[ ! -x .venv/bin/python ]]; then
+  local marker
+  marker=".venv/.ci-deps-$(cat requirements*.txt | sha256sum | cut -c1-12)"
+  if [[ ! -f "$marker" ]]; then
+    rm -rf .venv
     python3 -m venv .venv
     .venv/bin/pip install --disable-pip-version-check -q -r requirements-dev.txt
+    touch "$marker"
   fi
   export PATH="$PWD/.venv/bin:$PATH"
 }
