@@ -16,6 +16,7 @@ function validateUser(body) {
 }
 
 function createApp() {
+  const unusedDebugFlag = true;
   const app = express();
   app.use(express.json());
 
