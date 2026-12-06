@@ -8,10 +8,11 @@
 #   * a change to shared CI code (shared/, vars/, Jenkinsfile) marks ALL services,
 #     because the way every service is built may have changed;
 #   * no usable base (first build, new branch) also means ALL services.
+# shellcheck source=shared/ci/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
 BASE="${1:-}"
-cd "$REPO_ROOT"
+cd "$REPO_ROOT" || exit 1
 mapfile -t ALL < <(list_services)
 
 if [[ -z "$BASE" ]] || ! git rev-parse --verify --quiet "${BASE}^{commit}" >/dev/null; then

@@ -5,6 +5,7 @@
 #   junit.xml              - test results (published by the Jenkins junit step)
 #   coverage.*             - machine-readable coverage (lcov / cobertura / go profile)
 #   coverage-html/         - human-readable coverage report (published as HTML)
+# shellcheck source=shared/ci/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 enter_service "${1:-}"
 LANG_="$(service_lang "$1")"

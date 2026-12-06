@@ -4,6 +4,7 @@
 # Env:
 #   DOCKER_REGISTRY   e.g. 123456789012.dkr.ecr.eu-west-1.amazonaws.com or docker.io/myteam
 #   EXTRA_CA_FILE     optional CA bundle for builds behind a TLS-inspecting proxy
+# shellcheck source=shared/ci/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 enter_service "${1:-}"
 TAG="${2:?usage: docker-build.sh <service> <tag> [--push]}"

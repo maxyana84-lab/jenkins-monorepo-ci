@@ -2,11 +2,12 @@
 # Security scans.
 #   scan.sh --secrets   secrets detection over the whole repo (gitleaks)
 #   scan.sh <service>   SAST for one service (bandit / npm audit / go vet)
+# shellcheck source=shared/ci/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
 if [[ "${1:-}" == "--secrets" ]]; then
   mkdir -p "$REPO_ROOT/reports/security"
-  cd "$REPO_ROOT"
+  cd "$REPO_ROOT" || exit 1
   log "secrets: gitleaks over the git history"
   if command -v gitleaks >/dev/null; then
     gitleaks detect --source . --redact --no-banner \

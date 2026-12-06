@@ -32,7 +32,7 @@ enter_service() {
   REPORT_DIR="$REPO_ROOT/reports/$svc"
   mkdir -p "$REPORT_DIR"
   export REPORT_DIR
-  cd "$REPO_ROOT/$svc"
+  cd "$REPO_ROOT/$svc" || exit 1
 }
 
 # Install dependencies once per workspace (idempotent, safe to retry).

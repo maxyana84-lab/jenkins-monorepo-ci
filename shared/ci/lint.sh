@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Lint & code quality for one service. Non-zero exit = lint errors.
 #   lint.sh <service>
+# shellcheck source=shared/ci/common.sh
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 enter_service "${1:-}"
 LANG_="$(service_lang "$1")"
