@@ -1,0 +1,12 @@
+$ curl -u ciuser:*** http://localhost:5000/v2/_catalog
+{"repositories":["notification-service","transaction-service","user-service"]}
+
+$ curl -u ciuser:*** http://localhost:5000/v2/user-service/tags/list
+{"name":"user-service","tags":["ci-dfab9d5","ci-42b0cf1","ci-56543d5","ci-b444fba","ci-253c663","ci-e49e092"]}
+
+$ curl -u ciuser:*** http://localhost:5000/v2/transaction-service/tags/list
+{"name":"transaction-service","tags":["ci-dfab9d5","ci-42b0cf1","ci-68a692b","ci-56543d5","ci-b444fba","ci-253c663","ci-e49e092"]}
+
+$ curl -u ciuser:*** http://localhost:5000/v2/notification-service/tags/list
+{"name":"notification-service","tags":["ci-dfab9d5","ci-42b0cf1","ci-56543d5","ci-b444fba","ci-253c663","ci-e49e092"]}
+

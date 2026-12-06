@@ -1,0 +1,353 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-95b79b6b83808feb1a5b0b4ffa046df2/.git # timeout=10
+Setting origin to file:///srv/git/monorepo.git
+ > git config remote.origin.url file:///srv/git/monorepo.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.43.0'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/develop
+Seen branch in repository origin/main
+Seen 2 remote branches
+Obtained Jenkinsfile from 68a692b8dee9b479d38bc0c72fface5165d1fd61
+Loading library monorepo-ci@main
+Attempting to resolve main from remote references...
+ > git --version # timeout=10
+ > git --version # 'git version 2.43.0'
+ > git ls-remote -h -- file:///srv/git/monorepo.git # timeout=10
+Found match: refs/heads/main revision 253c663c5756738ab3b67ccff5f34ba4fe99c66c
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/monorepo-ci_develop@libs/975a3d921c6fdb9fca4d38a21e6725d9ae0086ce0928e37ddb2367003be5ee45/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///srv/git/monorepo.git # timeout=10
+Fetching without tags
+Fetching upstream changes from file:///srv/git/monorepo.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.43.0'
+ > git fetch --no-tags --force --progress -- file:///srv/git/monorepo.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 253c663c5756738ab3b67ccff5f34ba4fe99c66c (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 253c663c5756738ab3b67ccff5f34ba4fe99c66c # timeout=10
+Commit message: "Change detection: use SCMRevisionAction of last green build"
+ > git rev-list --no-walk 253c663c5756738ab3b67ccff5f34ba4fe99c66c # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/monorepo-ci_develop
+[Pipeline] {
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/monorepo-ci_develop/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///srv/git/monorepo.git # timeout=10
+Fetching without tags
+Fetching upstream changes from file:///srv/git/monorepo.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.43.0'
+ > git fetch --no-tags --force --progress -- file:///srv/git/monorepo.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 68a692b8dee9b479d38bc0c72fface5165d1fd61 (develop)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 68a692b8dee9b479d38bc0c72fface5165d1fd61 # timeout=10
+Commit message: "transaction-service: document balance endpoint"
+ > git rev-list --no-walk 253c663c5756738ab3b67ccff5f34ba4fe99c66c # timeout=10
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Detect Changes)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+Change detection base: 253c663c5756738ab3b67ccff5f34ba4fe99c66c
+[Pipeline] sh
++ shared/ci/detect-changes.sh 253c663c5756738ab3b67ccff5f34ba4fe99c66c
+[ci] diff range: 253c663c5756738ab3b67ccff5f34ba4fe99c66c...HEAD
+  changed: transaction-service/app/main.py
+[Pipeline] echo
+Services to check: [transaction-service]
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Lint & Code Quality)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] parallel
+[Pipeline] { (Branch: transaction-service)
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] sh
++ shared/ci/deps.sh transaction-service
+[ci] dependencies ready: transaction-service
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] sh
++ shared/ci/lint.sh transaction-service
+[ci] lint: transaction-service (python)
+[ci] lint passed: transaction-service
+[Pipeline] }
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit Tests)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] parallel
+[Pipeline] { (Branch: transaction-service)
+[Pipeline] sh
++ shared/ci/test.sh transaction-service
+[ci] test: transaction-service (python)
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/starlette/testclient.py:40
+  /var/jenkins_home/workspace/monorepo-ci_develop/transaction-service/.venv/lib/python3.13/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /var/jenkins_home/workspace/monorepo-ci_develop/reports/transaction-service/junit.xml -
+
+---------- coverage: platform linux, python 3.13.18-final-0 ----------
+Name              Stmts   Miss  Cover
+-------------------------------------
+app/__init__.py       0      0   100%
+app/main.py          43      0   100%
+-------------------------------------
+TOTAL                43      0   100%
+Coverage HTML written to dir /var/jenkins_home/workspace/monorepo-ci_develop/reports/transaction-service/coverage-html
+Coverage XML written to file /var/jenkins_home/workspace/monorepo-ci_develop/reports/transaction-service/coverage.xml
+
+7 passed, 1 warning in 0.39s
+[ci] tests passed: transaction-service
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] publishHTML
+[htmlpublisher] Archiving HTML reports...
+[htmlpublisher] Archiving at BUILD level /var/jenkins_home/workspace/monorepo-ci_develop/reports/transaction-service/coverage-html to /var/jenkins_home/jobs/monorepo-ci/branches/develop/builds/7/htmlreports/Coverage_20transaction-service
+[Pipeline] }
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Security Scans)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] parallel
+[Pipeline] { (Branch: secrets (gitleaks))
+[Pipeline] { (Branch: sast transaction-service)
+[Pipeline] sh
+[Pipeline] sh
++ shared/ci/scan.sh --secrets
+[ci] secrets: gitleaks over the git history
+5:12PM INF 9 commits scanned.
+5:12PM INF scan completed in 20ms
+5:12PM INF no leaks found
+[ci] no secrets found
+[Pipeline] }
++ shared/ci/scan.sh transaction-service
+[ci] sast: transaction-service (python)
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /var/jenkins_home/workspace/monorepo-ci_develop/reports/transaction-service/bandit.json
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.18
+Run started:2026-12-06 17:12:16.689486
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 46
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+[ci] sast passed: transaction-service
+[Pipeline] }
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // script
+Post stage
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Docker Build & Push)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] parallel
+[Pipeline] { (Branch: transaction-service)
+[Pipeline] withCredentials
+Masking supported pattern matches of $REG_PASS
+[Pipeline] {
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] sh
++ echo ****
++ docker login localhost:5000 -u ciuser --password-stdin
+Login Succeeded
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] sh
++ shared/ci/docker-build.sh transaction-service ci-68a692b
+[ci] docker build localhost:5000/transaction-service:ci-68a692b
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 855B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 0.4s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.13-slim
+#4 DONE 0.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 96B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 6.52kB done
+#6 DONE 0.0s
+
+#7 [build 1/4] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#7 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#7 DONE 0.0s
+
+#8 [build 2/4] RUN python -m venv /venv
+#8 CACHED
+
+#9 [build 3/4] COPY requirements.txt .
+#9 CACHED
+
+#10 [stage-1 3/5] COPY --from=build /venv /venv
+#10 CACHED
+
+#11 [stage-1 2/5] RUN useradd --create-home --uid 10001 app
+#11 CACHED
+
+#12 [build 4/4] RUN --mount=type=secret,id=extra_ca,required=false     if [ -f /run/secrets/extra_ca ]; then export PIP_CERT=/run/secrets/extra_ca; fi;     /venv/bin/pip install -r requirements.txt
+#12 CACHED
+
+#13 [stage-1 4/5] WORKDIR /srv
+#13 CACHED
+
+#14 [stage-1 5/5] COPY app ./app
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:f7e802b4a3f5218452b75ec59651db88d29dc3ed5e93deb1c234186abffd738f done
+#15 exporting config sha256:676aac3e4a7ca5515711709c23869b89485d007fffea10d20e84ca11763e65a5 done
+#15 exporting attestation manifest sha256:fb2c96b6280ff5c5cafb1f7dc882a4bfb613f71f105e9a0afa097ff6b905374d done
+#15 exporting manifest list sha256:fc8d13cfa9ff0cfdf186647703e934d6cc9c02e96f2a1cd2d09d6107359c7234 done
+#15 naming to localhost:5000/transaction-service:ci-68a692b done
+#15 unpacking to localhost:5000/transaction-service:ci-68a692b 0.0s done
+#15 DONE 0.1s
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] sh
++ docker push localhost:5000/transaction-service:ci-68a692b
+The push refers to repository [localhost:5000/transaction-service]
+40748add9f4f: Layer already exists
+5cb02ea03c11: Layer already exists
+8d6fe15a1e3d: Layer already exists
+0a69011ed158: Layer already exists
+44136fa355b3: Already exists
+ea750981e563: Pushed
+3b257888febe: Layer already exists
+c088b11f575c: Layer already exists
+4f4fb700ef54: Layer already exists
+3ff0ef16192d: Pushed
+ci-68a692b: digest: sha256:fc8d13cfa9ff0cfdf186647703e934d6cc9c02e96f2a1cd2d09d6107359c7234 size: 856
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // script
+Post stage
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Ready to Deploy?)
+Stage "Ready to Deploy?" skipped due to when conditional
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/monorepo-ci_develop
+[Pipeline] {
+[Pipeline] writeFile
+[Pipeline] withCredentials
+Masking supported pattern matches of $WEBHOOK_URL
+[Pipeline] {
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] sh
++ curl -fsS -X POST -H Content-Type: application/json --data @chat-payload.json ****
+ok
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] End of Pipeline
+Finished: SUCCESS

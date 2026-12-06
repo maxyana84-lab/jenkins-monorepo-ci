@@ -1,0 +1,143 @@
+================ shared/ci/lint.sh user-service
+[ci] lint: user-service (node)
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 160 packages in 793ms
+[ci] lint passed: user-service
+exit code: 0
+================ shared/ci/test.sh user-service
+[ci] test: user-service (node)
+(node:18583) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 end listeners added to [TestsStream]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ validateUser
+  ✔ accepts a valid user (1.909397ms)
+  ✔ rejects a missing name and a bad email (0.498662ms)
+✔ validateUser (3.826786ms)
+▶ HTTP API
+  ✔ GET /health returns ok (52.452946ms)
+  ✔ POST /users creates a user and GET returns it (21.569261ms)
+  ✔ POST /users with bad data returns 400 (6.65508ms)
+  ✔ GET unknown user returns 404 (3.470246ms)
+✔ HTTP API (91.556382ms)
+ℹ tests 6
+ℹ suites 2
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 293.25189
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ src       |        |          |         | 
+ℹ  app.js   | 100.00 |   100.00 |   83.33 | 
+ℹ ----------------------------------------------------------
+ℹ all files | 100.00 |   100.00 |   83.33 | 
+ℹ ----------------------------------------------------------
+ℹ end of coverage report
+[ci] tests passed: user-service
+exit code: 0
+================ shared/ci/scan.sh user-service
+[ci] sast: user-service (node)
+found 0 vulnerabilities
+[ci] sast passed: user-service
+exit code: 0
+================ shared/ci/lint.sh transaction-service
+[ci] lint: transaction-service (python)
+[ci] lint passed: transaction-service
+exit code: 0
+================ shared/ci/test.sh transaction-service
+[ci] test: transaction-service (python)
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/starlette/testclient.py:40
+  /work/jenkins-monorepo-ci/transaction-service/.venv/lib/python3.13/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /work/jenkins-monorepo-ci/reports/transaction-service/junit.xml -
+
+---------- coverage: platform linux, python 3.13.18-final-0 ----------
+Name              Stmts   Miss  Cover
+-------------------------------------
+app/__init__.py       0      0   100%
+app/main.py          43      0   100%
+-------------------------------------
+TOTAL                43      0   100%
+Coverage HTML written to dir /work/jenkins-monorepo-ci/reports/transaction-service/coverage-html
+Coverage XML written to file /work/jenkins-monorepo-ci/reports/transaction-service/coverage.xml
+
+7 passed, 1 warning in 0.80s
+[ci] tests passed: transaction-service
+exit code: 0
+================ shared/ci/scan.sh transaction-service
+[ci] sast: transaction-service (python)
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: /work/jenkins-monorepo-ci/reports/transaction-service/bandit.json
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.18
+Run started:2026-12-06 17:15:09.302813
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 46
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+[ci] sast passed: transaction-service
+exit code: 0
+================ shared/ci/lint.sh notification-service
+[ci] lint: notification-service (go)
+0 issues.
+[ci] lint passed: notification-service
+exit code: 0
+================ shared/ci/test.sh notification-service
+[ci] test: notification-service (go)
+PASS TestValidate/valid_email (0.00s)
+PASS TestValidate/bad_user (0.00s)
+PASS TestValidate/bad_channel (0.00s)
+PASS TestValidate/empty_message (0.00s)
+PASS TestValidate (0.00s)
+PASS TestHealth (0.00s)
+PASS TestCreateAndList (0.00s)
+PASS TestCreateRejectsBadInput (0.00s)
+coverage: 85.0% of statements
+PASS . (coverage: 85.0% of statements)
+
+DONE 8 tests in 1.596s
+total:									(statements)	85.0%
+[ci] tests passed: notification-service
+exit code: 0
+================ shared/ci/scan.sh notification-service
+[ci] sast: notification-service (go)
+[ci] sast passed: notification-service
+exit code: 0
+================ shared/ci/scan.sh --secrets
+[ci] secrets: gitleaks over the git history
+5:15PM INF 22 commits scanned.
+5:15PM INF scan completed in 36.5ms
+5:15PM INF no leaks found
+[ci] no secrets found
+exit code: 0

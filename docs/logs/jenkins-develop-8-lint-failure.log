@@ -1,0 +1,166 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-95b79b6b83808feb1a5b0b4ffa046df2/.git # timeout=10
+Setting origin to file:///srv/git/monorepo.git
+ > git config remote.origin.url file:///srv/git/monorepo.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.43.0'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/develop
+Seen branch in repository origin/main
+Seen 2 remote branches
+Obtained Jenkinsfile from a7675e10dff33dad4502f093961256089796ee9e
+Loading library monorepo-ci@main
+Attempting to resolve main from remote references...
+ > git --version # timeout=10
+ > git --version # 'git version 2.43.0'
+ > git ls-remote -h -- file:///srv/git/monorepo.git # timeout=10
+Found match: refs/heads/main revision 253c663c5756738ab3b67ccff5f34ba4fe99c66c
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/monorepo-ci_develop@libs/975a3d921c6fdb9fca4d38a21e6725d9ae0086ce0928e37ddb2367003be5ee45/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///srv/git/monorepo.git # timeout=10
+Fetching without tags
+Fetching upstream changes from file:///srv/git/monorepo.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.43.0'
+ > git fetch --no-tags --force --progress -- file:///srv/git/monorepo.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 253c663c5756738ab3b67ccff5f34ba4fe99c66c (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 253c663c5756738ab3b67ccff5f34ba4fe99c66c # timeout=10
+Commit message: "Change detection: use SCMRevisionAction of last green build"
+ > git rev-list --no-walk 68a692b8dee9b479d38bc0c72fface5165d1fd61 # timeout=10
+[Pipeline] Start of Pipeline
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/monorepo-ci_develop
+[Pipeline] {
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/monorepo-ci_develop/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url file:///srv/git/monorepo.git # timeout=10
+Fetching without tags
+Fetching upstream changes from file:///srv/git/monorepo.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.43.0'
+ > git fetch --no-tags --force --progress -- file:///srv/git/monorepo.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision a7675e10dff33dad4502f093961256089796ee9e (develop)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f a7675e10dff33dad4502f093961256089796ee9e # timeout=10
+Commit message: "user-service: WIP debug flag (breaks lint on purpose)"
+ > git rev-list --no-walk 68a692b8dee9b479d38bc0c72fface5165d1fd61 # timeout=10
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Detect Changes)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+Change detection base: 68a692b8dee9b479d38bc0c72fface5165d1fd61
+[Pipeline] sh
++ shared/ci/detect-changes.sh 68a692b8dee9b479d38bc0c72fface5165d1fd61
+[ci] diff range: 68a692b8dee9b479d38bc0c72fface5165d1fd61...HEAD
+  changed: user-service/src/app.js
+[Pipeline] echo
+Services to check: [user-service]
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Lint & Code Quality)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] parallel
+[Pipeline] { (Branch: user-service)
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] sh
++ shared/ci/deps.sh user-service
+[ci] dependencies ready: user-service
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] sh
++ shared/ci/lint.sh user-service
+[ci] lint: user-service (node)
+
+/var/jenkins_home/workspace/monorepo-ci_develop/user-service/src/app.js
+  19:9  error  'unusedDebugFlag' is assigned a value but never used  no-unused-vars
+
+��� 1 problem (1 error, 0 warnings)
+
+[Pipeline] }
+Failed in branch user-service
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit Tests)
+Stage "Unit Tests" skipped due to earlier failure(s)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Security Scans)
+Stage "Security Scans" skipped due to earlier failure(s)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Docker Build & Push)
+Stage "Docker Build & Push" skipped due to earlier failure(s)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Ready to Deploy?)
+Stage "Ready to Deploy?" skipped due to earlier failure(s)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/monorepo-ci_develop
+[Pipeline] {
+[Pipeline] writeFile
+[Pipeline] withCredentials
+Masking supported pattern matches of $WEBHOOK_URL
+[Pipeline] {
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] sh
++ curl -fsS -X POST -H Content-Type: application/json --data @chat-payload.json ****
+ok
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
