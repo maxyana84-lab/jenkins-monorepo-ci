@@ -13,26 +13,23 @@ def call(Map cfg = ciConfig()) {
         base = "origin/${env.CHANGE_TARGET}"
     } else {
         // Push: everything since the last green build of this branch.
-        base = env.GIT_PREVIOUS_SUCCESSFUL_COMMIT ?: previousGreenCommit()
+        base = previousGreenCommit()
     }
     echo "Change detection base: ${base ?: '(none, first build)'}"
     String out = sh(script: "shared/ci/detect-changes.sh '${base}'", returnStdout: true).trim()
     return out ? out.tokenize('\n') : []
 }
 
-// Commit of the last successful build of this branch, read from Jenkins' git build data.
-// Needed because GIT_PREVIOUS_SUCCESSFUL_COMMIT stays empty when the shared library
-// lives in the same repository (the build then holds two git records).
+// Commit of the last successful build of this branch.
+// Multibranch jobs record the exact branch revision they built (SCMRevisionAction).
+// We do not use GIT_PREVIOUS_SUCCESSFUL_COMMIT: with the shared library in the same
+// repository the build holds two git records, and that variable can point at the
+// library checkout instead of the branch.
 String previousGreenCommit() {
     def prev = currentBuild.previousSuccessfulBuild
-    if (prev == null) {
-        return ''
-    }
-    def records = prev.rawBuild.getActions(hudson.plugins.git.util.BuildData).findAll { data ->
-        data.lastBuiltRevision?.branches?.any { b -> b.name == env.BRANCH_NAME || b.name.endsWith("/${env.BRANCH_NAME}") }
-    }
-    // The project checkout happens after the library checkout, so the last record wins.
-    return records ? records.last().lastBuiltRevision.sha1String : ''
+    def action = prev?.rawBuild?.getAction(jenkins.scm.api.SCMRevisionAction)
+    def revision = action?.revision
+    return (revision instanceof jenkins.plugins.git.AbstractGitSCMSource.SCMRevisionImpl) ? revision.hash : ''
 }
 
 // True when this build is a push to main/develop or a PR that targets them.
