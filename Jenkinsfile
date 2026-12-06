@@ -34,6 +34,7 @@ pipeline {
                 stage('Detect Changes') {
                     steps {
                         script {
+                            env.SHORT_SHA = env.GIT_COMMIT.take(7)   // kept for later stages and notifications
                             if (!detectChangedServices.isEligible(cfg)) {
                                 echo "Branch '${env.BRANCH_NAME}' is not main/develop or a PR to them: skipping CI"
                             } else {
@@ -113,7 +114,7 @@ pipeline {
             }
             steps {
                 timeout(time: 1, unit: 'HOURS') {
-                    input message: "Images ci-${env.GIT_COMMIT?.take(7)} are in the dev registry. Mark as ready to deploy?",
+                    input message: "Images ci-${env.SHORT_SHA} are in the dev registry. Mark as ready to deploy?",
                           ok: 'Ready to deploy'
                 }
                 echo 'Approved. Deployment (CD) is out of scope for this pipeline.'

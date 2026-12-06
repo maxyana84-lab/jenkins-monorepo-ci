@@ -17,6 +17,6 @@ case "$LANG_" in
   go)
     require golangci-lint
     test -z "$(gofmt -l .)" || fail "gofmt: files need formatting: $(gofmt -l .)"
-    golangci-lint run ./... ;;
+    golangci-lint run --allow-parallel-runners ./... ;;
 esac
 log "lint passed: $1"
