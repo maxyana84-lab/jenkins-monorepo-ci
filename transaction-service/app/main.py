@@ -62,4 +62,5 @@ def get_transaction(tx_id: int) -> Transaction:
 
 @app.get("/accounts/{account_id}/balance")
 def get_balance(account_id: int) -> dict:
+    """Current balance of an account (0 if it has no transactions yet)."""
     return {"account_id": account_id, "balance": str(_balances.get(account_id, Decimal("0")))}
