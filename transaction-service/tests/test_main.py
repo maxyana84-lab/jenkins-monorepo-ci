@@ -45,3 +45,11 @@ def test_negative_amount_is_invalid():
         "/transactions", json={"account_id": 9, "amount": "-5", "type": "deposit"}
     )
     assert resp.status_code == 422
+
+
+def test_get_transaction_by_id():
+    created = client.post(
+        "/transactions", json={"account_id": 11, "amount": "5.00", "type": "deposit"}
+    ).json()
+    assert client.get(f"/transactions/{created['id']}").json()["account_id"] == 11
+    assert client.get("/transactions/99999").status_code == 404

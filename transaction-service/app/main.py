@@ -53,6 +53,13 @@ def create_transaction(tx: TransactionIn) -> Transaction:
     return created
 
 
+@app.get("/transactions/{tx_id}")
+def get_transaction(tx_id: int) -> Transaction:
+    if tx_id not in _transactions:
+        raise HTTPException(status_code=404, detail="transaction not found")
+    return _transactions[tx_id]
+
+
 @app.get("/accounts/{account_id}/balance")
 def get_balance(account_id: int) -> dict:
     return {"account_id": account_id, "balance": str(_balances.get(account_id, Decimal("0")))}
